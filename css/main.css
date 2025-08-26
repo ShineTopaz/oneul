@@ -1,0 +1,159 @@
+@charset "utf-8";
+
+:root {
+    --NotoSans : "Noto Sans KR", sans-serif;
+    --Montserrat : "Montserrat", sans-serif;
+    --Montaga : "Montaga", serif;
+    --main-color : #c27a34;
+}
+
+body {font-size: 1.6rem; font-family: var(--NotoSans); color: #000; line-height: 1.5; overflow-x: hidden !important;}
+.inner {max-width: 1640px; padding: 0 20px; margin: 0 auto;}
+
+@media (max-width : 1024px) {
+    #fp-nav {display: none;}
+}
+
+/* header */
+
+#header {position: absolute; left: 0; top: 0; width: 100%; color: #fff; font-family: var(--Montserrat); padding-top: 20px; z-index: 9;}
+#header .inner {max-width: 1740px; display: flex; justify-content: space-between; align-items: center;}
+#header h1 a {display: block; font-size: 0; background: url(../images/logo.png); width: 170px; height: 60px;}
+#header nav {overflow: hidden;}
+#header nav .gnb {display: flex;}
+#header nav .gnb li a {padding: 10px 50px; font-size: 2rem; }
+#header .reserv a {display: inline-block; font-size: 1.6rem; padding: 10px 20px 10px 60px; background: url(../images/icon_reservation.png) no-repeat left 20px center; border: 1px solid #fff;}
+
+#header .btn_ham {display: none; font-size: 0; position: relative; width: 30px; height: 15px; cursor: pointer;}
+#header .btn_ham::after {content: ""; width: 30px; height: 3px; background: #fff; position: absolute; top: 0; left: 0;}
+#header .btn_ham::before {content: ""; width: 30px; height: 3px; background: #fff; position: absolute; bottom: 0 ;left: 0;}
+
+#header nav .mgnb_wrap { color: #000; background: #fff; position: fixed; right: -100%; top: 0; width: 100%; height: 100%; z-index: 99; padding: 100px 50px }
+#header nav .mgnb li {padding: 30px 0; font-size: 3rem; font-family: var(--Montaga); font-weight: 400; border-bottom: 1px solid rgba(0,0,0,0.2);}
+#header nav .mgnb li:first-child {border-top: 1px solid #000;}
+
+#header .btn_close {display: flex; justify-content: right; margin-bottom: 50px; cursor: pointer;}
+#header .mgnb_close {position: relative; width: 40px; height: 10px;}
+#header .mgnb_close::after {content: ""; padding: 1px 20px; background: #000; position: absolute; top: 0px; left: 0; transform: rotate(45deg);}
+#header .mgnb_close::before {content: ""; padding: 1px 20px; background: #000; position: absolute; bottom: 8px ;left: 0;transform: rotate(-45deg)}
+
+@media (max-width : 1024px ) {
+    #header nav .gnb {display: none;}
+    #header .reserv {display: none;}
+    #header .btn_ham {display: block;}
+}
+
+
+
+/* visual */
+.visual {position: relative;}
+.visual video{position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover;}
+.visual .visual_txt {position: absolute; width: 100%; left: 50%; top: 50%; transform: translate(-50%,-50%); text-align: center; color: #fff;}
+.visual .visual_txt h2 {font-size: 8rem;font-family: var(--Montaga); font-weight: 400; }
+.visual .visual_txt h2::before {display: none;}
+.visual .visual_txt p {font-size: 2.5rem;}
+.visual .reserv a{display: none; font-size: 1.6rem; padding: 10px 20px 10px 60px; background: url(../images/icon_reservation.png) no-repeat left 20px center; border: 1px solid #fff; position: absolute; bottom: 10vh; left: 50%; transform: translateX(-50%); color: #fff;}
+
+#fp-nav ul li .fp-tooltip {color: #000;}
+
+@media (max-width : 1240px){
+    .visual .visual_txt h2 {font-size: 6rem;}
+    .visual .visual_txt p {font-size: 2rem;}
+} 
+
+@media (max-width : 1024px ) {
+    .visual .visual_txt h2 {font-size: 5rem;}
+    .visual .visual_txt p {font-size: 1.8rem;}
+    .visual .reserv a{display: inline-block;}
+}
+@media (max-width : 800px ) {
+    .visual .visual_txt h2 {font-size: 4rem;}
+    .visual .visual_txt p {font-size: 1.6rem;}
+}
+
+
+
+h2 {font-size: 6rem; font-family: var(--Montaga); font-weight: 400; margin-bottom: 30px;}
+h2::before {content: "Restaurant o’neul"; color: var(--main-color); font-family: var(--Montserrat); font-size: 1.4rem; font-weight: 400; display: block; letter-spacing: 5px;}
+.btn_more {display: inline-block; padding: 10px 60px; background: #000; color:#fff; font-family: var(--Montaga);}
+
+@media (max-width : 1024px){
+    h2 {font-size: 5rem;}
+    .btn_more {padding: 10px 50px;}
+}
+@media (max-width : 800px ) {
+    h2 {font-size: 3.5rem;}
+    .btn_more {padding: 5px 40px;}
+}
+
+/* value */
+.value .inner {max-width: 1540px; display: flex; flex-wrap: wrap; gap: 30px; justify-content: space-between; align-items: center;}
+.value .inner>div {width: calc((100% - 30px) / 2);}
+.value .value_txt p {opacity: 0.7; padding: 0 0 40px;}
+.value .value_img img{width: 100%;}
+
+@media (max-width :1024px){
+.value .inner>div {width: 100%; text-align: center;}
+}
+
+@media (max-width : 800px ) {
+    .value .value_txt p {font-size: 1.4rem;}
+}
+
+/* menu */
+.menu {background: #f9f1ea;}
+.menu .inner {text-align: center;}
+.menu .inner h2::before {text-align: center;}
+.menu .menu_list ul {display: flex; justify-content: space-between;}
+.menu .menu_list li {width: calc((100% - 60px) / 4); position: relative;}
+.menu .menu_list li:nth-child(2n-1) {margin-top: 40px;}
+.menu .menu_list li img {width: 100%;}
+.menu .menu_list li a {position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 3rem; font-family: var(--Montaga); color: #fff; width: 100%;}
+.menu .menu_list li .txt_bg {background: var(--main-color); width: 0%; height: 60px; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);}
+
+@media (max-width:600px){
+    .menu .menu_list li:nth-child(2n-1) {margin-top: 0;}
+}
+
+/* room */
+.room {text-align: center;}
+.room ul li {position: relative;}
+.room ul li img {width: 100%;}
+.room ul li p { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); padding: 10px 50px; background: #fff; font-family: var(--Montaga); font-size: 2rem;}
+
+@media (max-width : 1380px) {
+    .room ul li p {font-size: 1.7rem;}
+}
+@media (max-width : 1024px) {
+    .room ul li p {font-size: 1.5rem;}
+}
+
+
+/* footer */
+
+#footer {background: #383431; padding: 100px 0; /* height: auto !important; */ }
+/* #footer .fp-tableCell {height: auto !important;} */
+#footer ul {display: flex; justify-content: space-between; }
+#footer ul li a {display: inline-block; margin-left: 20px;}
+#footer .address {color: #9a8e87; padding: 30px 0;}
+#footer .address span {color: #9a8e87; opacity: 0.7; padding: 0 10px;}
+#footer .copy {color: #7B6A59; font-family: var(--Montaga);}
+
+@media (max-width : 1024px) {
+    #footer {text-align: center; }
+    #footer ul {display: block;}
+    #footer ul li a {margin-left: 0; padding: 10px 10px;}
+}
+
+@media (max-width : 600px){
+    #footer {font-size: 1.4rem;}
+}
+@media (max-width : 530px){
+    #footer {font-size: 1.2rem;}
+}
+
+#fp-nav li:last-child {display: none;}
+
+@media (max-width : 1024px){
+    #fp-nav {display: none !important;}
+}
